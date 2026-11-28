@@ -83,7 +83,11 @@ def solve_task_5():
         # Хороший способ
         x2_good = 2*c / (-b - math.sqrt(disc))
         # Эталон
-        x2_exact = float(mpmath.polyroots([a, b, c])[1])
+        a_mp, b_mp, c_mp = mpmath.mpf(a), mpmath.mpf(b), mpmath.mpf(c)
+        disc_mp = mpmath.sqrt(b_mp**2 - 4 * a_mp * c_mp)
+        x2_exact = float(2 * c_mp / (-b_mp - disc_mp))
+
+
         
         rel_err_bad = abs(x2_bad - x2_exact) / abs(x2_exact)
         rel_err_good = abs(x2_good - x2_exact) / abs(x2_exact)

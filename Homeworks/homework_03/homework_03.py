@@ -1,4 +1,5 @@
 import numpy as np
+from decimal import Decimal
 
 print("=" * 60)
 print("ЗАДАЧА 1. Инвентаризация массива")
@@ -28,8 +29,8 @@ print("\nb + 127:", b + 127, "| dtype:", (b + 127).dtype)
 print("\n" + "=" * 60)
 print("ЗАДАЧА 3. float32 vs float64 — реальная точность")
 print("=" * 60)
-err32 = float(np.float32(0.1)) - 0.1
-err64 = float(np.float64(0.1)) - 0.1
+err32 = Decimal(float(np.float32(0.1))) - Decimal('0.1')
+err64 = Decimal(float(np.float64(0.1))) - Decimal('0.1')
 print("float32 - 0.1:", repr(err32), "| :.20e:", f"{err32:.20e}")
 print("float64 - 0.1:", repr(err64), "| :.20e:", f"{err64:.20e}")
 ratio = abs(err32) / abs(err64)

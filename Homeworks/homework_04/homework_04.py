@@ -53,17 +53,17 @@ def measure(fn, x, repeat=3):
 (r_loop,  t_loop)  = measure(loop_version,  m)
 (r_numpy, t_numpy) = measure(numpy_version, m)
 
-print(f"цикл:   {t_loop*1000:10.2f} мс")
-print(f"NumPy:  {t_numpy*1000:10.2f} мс")
-print(f"ускорение: {t_loop / t_numpy:.1f}×")
+print(f"Цикл: {t_loop*1000:10.2f} мс")
+print(f"NumPy: {t_numpy*1000:10.2f} мс")
+print(f"Ускорение: {t_loop / t_numpy:.1f}×")
 print()
-print("суммы строк совпадают:  ", np.allclose(r_loop[0], r_numpy[0]))
-print("максимумы совпадают:    ", np.allclose(r_loop[1], r_numpy[1]))
-print("индексы совпадают:      ", np.array_equal(r_loop[2], r_numpy[2]))
+print("Суммы строк совпадают:   ", np.allclose(r_loop[0], r_numpy[0]))
+print("Максимумы совпадают:   ", np.allclose(r_loop[1], r_numpy[1]))
+print("Индексы совпадают:   ", np.array_equal(r_loop[2], r_numpy[2]))
 print()
 print("NumPy, максимумы по столбцам:", np.round(r_numpy[1], 4))
 print("NumPy, их индексы:           ", r_numpy[2])
-print("\nВывод:\nв ходе работы я увидел, что оба спосаба считаю одинаково. "
+print("\nВывод:\nВ ходе работы я увидел, что оба спосаба считаю одинаково. "
 "Все проверки вывели True. Чтобы суммировать строки использовалсь функция np.allclose, "
 "потому что при разном порядке сложение дробных чисел на компьютере может давать маленькую разницу в последних знаках, но максимум и индексы у них равны. "
 "NumPy справилась с задачей почти в 48 раз быстрее, чем циклы Python. Цикол for работае не быстро, потому что Python тратит много времени на проверку "
