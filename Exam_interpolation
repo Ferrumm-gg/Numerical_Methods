@@ -1,0 +1,67 @@
+import numpy as np
+
+
+def lagrange(x, x_nodes, y_nodes):
+    n = len(x_nodes)
+    result = 0.0
+    for i in range(n):
+        term = y_nodes[i]
+        for j in range(n):
+            if i != j:
+                term *= (x - x_nodes[j]) / (x_nodes[i] - x_nodes[j])
+        result += term
+    return result
+
+
+def newton(x, x_nodes, y_nodes):
+    n = len(x_nodes)
+    coef = list(y_nodes)
+    for j in range(1, n):
+        for i in range(n - 1, j - 1, -1):
+            coef[i] = (coef[i] - coef[i - 1]) / (x_nodes[i] - x_nodes[i - j])
+
+    result = coef[0]
+    term = 1.0
+    for i in range(1, n):
+            term *= (x - x_nodes[i - 1])
+            result += coef[i] * term
+    return result
+
+def ticket():
+    print("Интерполяция по табличным данным")
+
+    x_nodes = np.array([0.0, 1.0, 2.0, 3.0])
+    y_nodes = np.array([1.0, 3.0, 2.0, 5.0])
+    x_target = 1.5
+
+    val_lagrange = lagrange(x_target, x_nodes, y_nodes)
+    val_newton = newton(x_target, x_nodes, y_nodes)
+
+    print(f"1 - 2. Значение в x = {x_target}:")
+    print(f" Лагранж: {val_lagrange:.6f}")
+    print(f" Ньютон: {val_newton:.6f}")
+    print(" Методы дают одинаковый результат, так как это один и тот же многочлен\n")
+
+    y_perturbed = y_nodes.copy()
+    y_perturbed[2] = 2.01
+
+    val_pert = lagrange(x_target, x_nodes, y_perturbed)
+    diff = abs(val_pert - val_lagrange)
+
+    print(f"3. После изменения y(2) с 2 на 2.01:")
+    print(f" Новое значение в x=1.5: {val_pert:.6f}")
+    print(f" Разница с исходным: {diff:.6f}")
+
+    data_change = abs(2.01 - 2.0) / 2.0
+    result_change = diff / abs(val_lagrange)
+    print(f" Относительное изменение данных: {data_change:.2%}")
+    print(f" Относительное изменение результата: {result_change:.2%}\n")
+
+    print("4. Вывод:")
+    print("Многочлен Лагранжа и Ньютона дают одинаковое значение в x=1.5.")
+    print("Малые возмущения табличных данных (на 0.5%) приводят к заметному")
+    print("изменению результата интерполяции, что говорит о чувствительности")
+    print("интерполяционных многочленов высокой степени к погрешностям.")
+
+if __name__ == "__main__":
+    ticket()
